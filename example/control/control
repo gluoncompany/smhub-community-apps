@@ -1,0 +1,7 @@
+Package: my-app
+Version: 1.0.0-1
+Architecture: all
+Maintainer: you
+Homepage: https://github.com/you/my-app
+Description: An example: one page that counts how often it was opened
+Required-OS-Version: 1.0.0

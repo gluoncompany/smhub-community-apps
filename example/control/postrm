@@ -1,0 +1,8 @@
+#!/bin/sh
+# after a removal
+
+. /usr/lib/smhub/service-helpers.sh
+
+pkg_service_remove "my-app" "$1"
+
+exit 0

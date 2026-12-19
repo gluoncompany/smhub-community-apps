@@ -1,0 +1,39 @@
+name: Release an app
+
+# For the repositories of apps. Theirs calls it after every push; example/.github/workflows/release.yml shows how.
+# When the version in control/control has no release yet, it packages the app and makes the release.
+on:
+  workflow_call:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Get the app
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: app
+          persist-credentials: false
+      - name: Get the packaging tool
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: smlight-smhub/smhub-community-apps
+          path: list
+          persist-credentials: false
+      - name: Package the app
+        run: python3 list/tools/apps.py package app --out out
+      - name: Make the release
+        run: |
+          version=$(sed -n 's/^Version: *//p' app/control/control | tr -d '\r ')
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "Version $version is released already. Raise Version in control/control for a new release." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh release create "v$version" out/*.ipk --target "$GITHUB_SHA" --latest --title "$version" --generate-notes

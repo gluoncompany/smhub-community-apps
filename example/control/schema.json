@@ -1,0 +1,19 @@
+{
+  "system": {
+    "iframe_port": { "default": 8190, "type": "integer" },
+    "service": { "default": true, "type": "boolean" },
+    "data_dir": { "default": "/opt/my-app/data", "type": "path" },
+    "icons": { "icon": "icon.svg" },
+    "config_sources": [{ "name": "my-app", "provider": "json", "path": "/opt/my-app/data/config.json" }]
+  },
+  "config": {
+    "title": {
+      "type": "string",
+      "default": "My app works",
+      "maxLength": 60,
+      "path": "title",
+      "label": "Title",
+      "data_description": "The heading of the app's page"
+    }
+  }
+}

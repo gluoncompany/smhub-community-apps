@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My app</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 2rem; }
+</style>
+<h1 id="title">…</h1>
+<p>This page was opened <strong id="count">…</strong> times.</p>
+<script>
+  // addresses without a leading slash: the hub shows this page over http and https, on different ports
+  fetch('api/visit').then((r) => r.json()).then((v) => {
+    document.getElementById('title').textContent = v.title;
+    document.getElementById('count').textContent = v.count;
+  });
+</script>
+</html>

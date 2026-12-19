@@ -1,0 +1,47 @@
+name: Catalog
+
+# Looks up the latest release of every app, and publishes the list that the hubs read on GitHub Pages.
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write
+
+concurrency:
+  group: catalog
+  cancel-in-progress: false
+
+jobs:
+  catalog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Look up the latest releases
+        id: site
+        run: python3 tools/apps.py site --out site --live https://smlight-smhub.github.io/smhub-community-apps
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: steps.site.outputs.changed == 'true'
+        with:
+          path: site
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        if: steps.site.outputs.changed == 'true'
+        id: deploy
+      - name: Keep the schedule on
+        # GitHub switches a schedule off after 60 days without a commit; this starts the 60 days again
+        if: github.event_name == 'schedule'
+        run: gh workflow enable catalog.yml --repo "$GITHUB_REPOSITORY"

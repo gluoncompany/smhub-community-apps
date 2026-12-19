@@ -1,0 +1,14 @@
+{
+  "packages": [
+    "esphome-bin", "matterbridge", "matterbridge-hass", "matterbridge-shelly", "matterbridge-z2m", "nodejs",
+    "nodered", "openthread", "picoclaw", "picoclaw-core", "smhub-broker", "smhub-services", "smhub-ui", "smhub-web",
+    "tailscale", "zigbee2mqtt", "zwavejsui"
+  ],
+  "base": ["libopenssl-abi", "python3", "refresh", "smhub-os-base", "upgrade", "uv"],
+  "prefixes": ["smhub", "smlight"],
+  "port_range": [1024, 19999],
+  "ports": [
+    1880, 1883, 3000, 3232, 5353, 5540, 6053, 6638, 6639, 7638, 7639, 8000, 8080, 8081, 8091, 8123, 8283, 8787, 8883,
+    9001, 18800
+  ]
+}

@@ -1,0 +1,8 @@
+#!/bin/sh
+# before a removal and before an update
+
+. /usr/lib/smhub/service-helpers.sh
+
+pkg_service_stop "my-app"
+
+exit 0

@@ -1,0 +1,29 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Reads only. Nothing from an app's repository is run.
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test the tool
+        run: python3 -m unittest discover tests
+      - name: Look at the form of the changed apps
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git cat-file -e "$BASE^{commit}" 2>/dev/null || BASE=
+          python3 tools/apps.py check ${BASE:+--base "$BASE"}

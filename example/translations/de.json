@@ -1,0 +1,9 @@
+{
+  "description": "Ein Beispiel: eine Seite, die zählt, wie oft sie geöffnet wurde",
+  "config": {
+    "title": {
+      "label": "Titel",
+      "data_description": "Die Überschrift auf der Seite der App"
+    }
+  }
+}

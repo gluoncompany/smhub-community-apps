@@ -1,0 +1,24 @@
+#!/sbin/openrc-run
+
+description="My app"
+
+supervisor="supervise-daemon"
+command="/usr/bin/python3"
+command_args="/opt/my-app/server.py"
+command_user="smlight:smlight"
+pidfile="/var/run/my-app.pid"
+output_log="/var/log/my-app.log"
+error_log="/var/log/my-app.log"
+
+export APP_PORT=8190
+export APP_DATA=/opt/my-app/data
+
+depend() {
+	need localmount
+	after api-ready
+}
+
+start_pre() {
+	checkpath --directory --mode 0755 --owner smlight:smlight /opt/my-app/data
+	checkpath --file --mode 0644 --owner smlight:smlight /var/log/my-app.log
+}
